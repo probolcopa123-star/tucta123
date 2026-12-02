@@ -1,5 +1,5 @@
 
-
+```html
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -8,6 +8,7 @@
 <title>Galería Solidaria</title>
 
 <style>
+
 * {
     box-sizing: border-box;
 }
@@ -18,6 +19,8 @@ body {
     background: #fff0f6;
     color: #49334f;
 }
+
+/* ENCABEZADO */
 
 header {
     background: linear-gradient(135deg, #8e44ad, #e84393);
@@ -37,6 +40,8 @@ header p {
     font-size: 17px;
 }
 
+/* GALERIA */
+
 .galeria {
     max-width: 1100px;
     margin: auto;
@@ -46,26 +51,38 @@ header p {
     gap: 30px;
 }
 
+/* TARJETAS */
+
 .foto {
     background: white;
     border-radius: 25px;
     overflow: hidden;
     box-shadow: 0 8px 20px #9b59b620;
-    transition: 0.3s;
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
     border: 2px solid #f8d7e8;
+    cursor: pointer;
 }
 
-.foto:hover {
-    transform: scale(1.03);
-    box-shadow: 0 12px 25px #e8439340;
+/* EFECTO EN COMPUTADORA */
+
+@media (hover: hover) {
+    .foto:hover {
+        transform: scale(1.03);
+        box-shadow: 0 12px 25px #e8439340;
+    }
 }
+
+/* IMAGENES */
 
 .foto img {
     width: 100%;
     height: 230px;
     object-fit: cover;
     display: block;
+    transition: height 0.4s ease;
 }
+
+/* CONTENIDO */
 
 .contenido {
     padding: 22px;
@@ -83,6 +100,20 @@ header p {
     font-size: 15px;
 }
 
+/* EFECTO AL TOCAR */
+
+.foto.active {
+    transform: scale(1.03);
+    border: 2px solid #e84393;
+    box-shadow: 0 12px 25px #e8439350;
+}
+
+.foto.active img {
+    height: 260px;
+}
+
+/* PIE DE PAGINA */
+
 footer {
     background: linear-gradient(135deg, #8e44ad, #e84393);
     color: white;
@@ -96,15 +127,66 @@ footer p {
     margin: 8px;
 }
 
+/* CELULARES */
+
 @media (max-width: 600px) {
+
+    header {
+        padding: 40px 15px;
+        border-radius: 0 0 30px 30px;
+    }
+
     header h1 {
         font-size: 29px;
     }
 
+    header p {
+        font-size: 15px;
+    }
+
     .galeria {
         grid-template-columns: 1fr;
+        padding: 30px 18px;
+        gap: 22px;
+    }
+
+    .foto {
+        border-radius: 20px;
+    }
+
+    .foto img {
+        height: 230px;
+    }
+
+    .foto.active img {
+        height: 270px;
+    }
+
+    .contenido {
+        padding: 20px;
+    }
+
+    .contenido h2 {
+        font-size: 19px;
+    }
+
+    .contenido p {
+        font-size: 14px;
+    }
+
+    footer {
+        border-radius: 25px 25px 0 0;
     }
 }
+
+/* REDUCIR MOVIMIENTO */
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        transition: none !important;
+    }
+}
+
 </style>
 </head>
 
@@ -117,7 +199,7 @@ footer p {
 
 <section class="galeria">
 
-    <div class="foto">
+    <div class="foto" tabindex="0" role="button" aria-pressed="false">
         <img src="g1.jpeg" alt="Plantación de rosas">
         <div class="contenido">
             <h2>🌹 Plantación de rosas</h2>
@@ -125,7 +207,7 @@ footer p {
         </div>
     </div>
 
-    <div class="foto">
+    <div class="foto" tabindex="0" role="button" aria-pressed="false">
         <img src="g2.jpeg" alt="Armado de canastas">
         <div class="contenido">
             <h2>💗 Armado de canastas</h2>
@@ -133,7 +215,7 @@ footer p {
         </div>
     </div>
 
-    <div class="foto">
+    <div class="foto" tabindex="0" role="button" aria-pressed="false">
         <img src="g3.jpeg" alt="Preparativos de entrega">
         <div class="contenido">
             <h2>🎁 Preparativos de entrega</h2>
@@ -141,7 +223,7 @@ footer p {
         </div>
     </div>
 
-    <div class="foto">
+    <div class="foto" tabindex="0" role="button" aria-pressed="false">
         <img src="g4.jpeg" alt="Entrega de canastas">
         <div class="contenido">
             <h2>🤝 Entrega de canastas</h2>
@@ -156,5 +238,46 @@ footer p {
     <p>Juntos podemos construir un mundo mejor. 💜</p>
 </footer>
 
+<!-- FUNCION PARA ACTIVAR LAS TARJETAS -->
+
+<script>
+
+const tarjetas = document.querySelectorAll('.foto');
+
+tarjetas.forEach((tarjeta) => {
+
+    tarjeta.addEventListener('click', () => {
+
+        const estabaActiva = tarjeta.classList.contains('active');
+
+        // Cerrar todas las tarjetas
+        tarjetas.forEach((t) => {
+            t.classList.remove('active');
+            t.setAttribute('aria-pressed', 'false');
+        });
+
+        // Activar la tarjeta seleccionada
+        if (!estabaActiva) {
+            tarjeta.classList.add('active');
+            tarjeta.setAttribute('aria-pressed', 'true');
+        }
+
+    });
+
+    // Activación mediante teclado
+    tarjeta.addEventListener('keydown', (evento) => {
+
+        if (evento.key === 'Enter' || evento.key === ' ') {
+            evento.preventDefault();
+            tarjeta.click();
+        }
+
+    });
+
+});
+
+</script>
+
 </body>
 </html>
+```
