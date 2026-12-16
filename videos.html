@@ -1,0 +1,381 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Lo aprendido en Diseño y Desarrollo Web</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+            background-color: #fff0f5;
+            color: #63364b;
+        }
+
+        .boton-inicio {
+            padding: 20px 5%;
+            background-color: white;
+        }
+
+        .boton-inicio a {
+            background-color: #d63384;
+            color: white;
+            text-decoration: none;
+            padding: 12px 25px;
+            border-radius: 25px;
+            font-weight: bold;
+            display: inline-block;
+            box-shadow: 0 3px 8px #e6a1bf;
+        }
+
+        .boton-inicio a:hover {
+            background-color: #ad2469;
+        }
+
+        header {
+            background: linear-gradient(135deg, #ff8fbd, #d63384);
+            color: white;
+            text-align: center;
+            padding: 55px 20px;
+        }
+
+        header h1 {
+            font-size: 34px;
+            margin: 0;
+        }
+
+        header p {
+            font-size: 18px;
+            margin-top: 15px;
+        }
+
+        .contenido {
+            width: 85%;
+            max-width: 1000px;
+            margin: 40px auto;
+            background-color: white;
+            padding: 35px;
+            border-radius: 25px;
+            box-shadow: 0 5px 15px #e6a1bf;
+        }
+
+        h2 {
+            color: #d63384;
+            font-size: 26px;
+            border-bottom: 3px solid #ffb6d2;
+            padding-bottom: 10px;
+            margin-top: 30px;
+        }
+
+        p {
+            font-size: 18px;
+            line-height: 1.8;
+            text-align: justify;
+        }
+
+        .tarjetas {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-top: 25px;
+        }
+
+        .tarjeta {
+            background-color: #fff0f5;
+            border: 2px solid #ffb6d2;
+            border-radius: 18px;
+            padding: 22px;
+            text-align: center;
+        }
+
+        .tarjeta h3 {
+            color: #d63384;
+            font-size: 22px;
+        }
+
+        .tarjeta p {
+            text-align: center;
+            font-size: 16px;
+        }
+
+        .video {
+            text-align: center;
+            margin-top: 25px;
+            background-color: #fff0f5;
+            padding: 25px;
+            border-radius: 20px;
+        }
+
+        /* VIDEO MÁS PEQUEÑO */
+
+        video {
+            width: 55%;
+            max-width: 350px;
+            height: auto;
+            border: 4px solid #ffb6d2;
+            border-radius: 18px;
+            margin-top: 15px;
+        }
+
+        .mensaje {
+            background-color: #ffe0ec;
+            padding: 25px;
+            border-radius: 18px;
+            text-align: center;
+            margin-top: 30px;
+        }
+
+        .mensaje p {
+            text-align: center;
+            font-weight: bold;
+            color: #ad2469;
+        }
+
+        .volver {
+            text-align: center;
+            margin-top: 35px;
+        }
+
+        .volver a {
+            display: inline-block;
+            background-color: #d63384;
+            color: white;
+            text-decoration: none;
+            padding: 15px 30px;
+            border-radius: 25px;
+            font-weight: bold;
+        }
+
+        .volver a:hover {
+            background-color: #ad2469;
+        }
+
+        footer {
+            background-color: #d63384;
+            color: white;
+            text-align: center;
+            padding: 25px;
+            margin-top: 40px;
+        }
+
+        footer p {
+            text-align: center;
+            font-size: 16px;
+            margin: 5px;
+        }
+
+        @media (max-width: 700px) {
+
+            .tarjetas {
+                grid-template-columns: 1fr;
+            }
+
+            header h1 {
+                font-size: 26px;
+            }
+
+            .contenido {
+                width: 92%;
+                padding: 20px;
+            }
+
+            video {
+                width: 80%;
+                max-width: 300px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- BOTÓN PARA VOLVER AL INICIO -->
+
+    <div class="boton-inicio">
+
+        <a href="index.html">
+            🏠 VOLVER AL INICIO
+        </a>
+
+    </div>
+
+
+    <!-- ENCABEZADO -->
+
+    <header>
+
+        <h1>
+            🌸 LO APRENDIDO EN DISEÑO Y DESARROLLO WEB 🌸
+        </h1>
+
+        <p>
+            Creatividad, aprendizaje y tecnología
+        </p>
+
+    </header>
+
+
+    <div class="contenido">
+
+        <!-- MI APRENDIZAJE -->
+
+        <h2>💗 Mi aprendizaje</h2>
+
+        <p>
+            Durante las clases de Diseño y Desarrollo Web he aprendido
+            muchas cosas interesantes sobre la creación de páginas web.
+            Conocí el lenguaje HTML, que permite organizar el contenido
+            de una página, y CSS, que sirve para darle estilo y personalidad.
+            También aprendí a colocar imágenes, utilizar colores,
+            modificar letras, agregar videos y organizar diferentes
+            elementos. Esta experiencia me ayudó a desarrollar mi
+            creatividad, aprender nuevas herramientas tecnológicas
+            y descubrir lo divertido que puede ser diseñar una página web.
+        </p>
+
+
+        <!-- CONOCIMIENTOS -->
+
+        <h2>🎀 Lo que aprendí durante las clases</h2>
+
+        <div class="tarjetas">
+
+            <div class="tarjeta">
+
+                <h3>💻 HTML</h3>
+
+                <p>
+                    Aprendí a crear la estructura de una página web,
+                    utilizando títulos, párrafos, imágenes y enlaces.
+                </p>
+
+            </div>
+
+
+            <div class="tarjeta">
+
+                <h3>🎨 CSS</h3>
+
+                <p>
+                    Aprendí a cambiar colores, fondos, tamaños de letras,
+                    bordes y estilos para mejorar la apariencia de una web.
+                </p>
+
+            </div>
+
+
+            <div class="tarjeta">
+
+                <h3>🖼️ Imágenes</h3>
+
+                <p>
+                    Aprendí a insertar imágenes para hacer que las
+                    páginas sean más interesantes y atractivas.
+                </p>
+
+            </div>
+
+
+            <div class="tarjeta">
+
+                <h3>🎬 Videos</h3>
+
+                <p>
+                    Aprendí a incorporar videos dentro de una página
+                    utilizando etiquetas de HTML.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- VIDEO -->
+
+        <h2>🎥 Mi video</h2>
+
+        <div class="video">
+
+            <p>
+                En este espacio presento mi video sobre los conocimientos
+                y experiencias adquiridas en la materia de Diseño
+                y Desarrollo Web.
+            </p>
+
+            <video controls>
+
+                <source src="mivideo.mp4" type="video/mp4">
+
+                Tu navegador no puede reproducir este video.
+
+            </video>
+
+        </div>
+
+
+        <!-- MENSAJE FINAL -->
+
+        <div class="mensaje">
+
+            <h2>💕 Mi experiencia</h2>
+
+            <p>
+                Esta materia me permitió aprender cosas nuevas,
+                desarrollar mi creatividad y adquirir habilidades
+                importantes para el mundo tecnológico.
+                ¡Cada página web es una nueva oportunidad para crear!
+            </p>
+
+            <span style="font-size: 30px;">
+                🌷 ♡ 🌷
+            </span>
+
+        </div>
+
+
+        <!-- BOTÓN PARA REGRESAR -->
+
+        <div class="volver">
+
+            <a href="index.html">
+                🏠 VOLVER A LA PÁGINA PRINCIPAL
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <!-- PIE DE PÁGINA -->
+
+    <footer>
+
+        <h3>💕 Diseño y Desarrollo Web 💕</h3>
+
+        <p>
+            Página elaborada como parte de mi aprendizaje.
+        </p>
+
+        <p>
+            Guayaquil - Ecuador
+        </p>
+
+    </footer>
+
+</body>
+
+</html>
+
