@@ -353,6 +353,50 @@
             padding: 20px;
             margin-top: 40px;
         }
+
+        /* VISTA AMPLIADA DE CARTAS */
+        body.vista-cartas {
+            overflow: hidden;
+        }
+
+        body.vista-cartas > header,
+        body.vista-cartas > main,
+        body.vista-cartas > footer {
+            display: none;
+        }
+
+        body.vista-cartas nav {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        #visor-cartas {
+            display: none;
+            width: 100%;
+            height: calc(100vh - 58px);
+            margin: 0;
+            padding: 0;
+            background: white;
+        }
+
+        #visor-cartas iframe {
+            display: block;
+            width: 100%;
+            height: 100%;
+            border: 0;
+            background: white;
+        }
+
+        body.vista-cartas #visor-cartas {
+            display: block;
+        }
+
+        @media (max-width: 600px) {
+            #visor-cartas {
+                height: calc(100vh - 58px);
+            }
+        }
     </style>
 </head>
 
@@ -371,6 +415,7 @@
         <button onclick="mostrar('colegio')">Información general</button>
         <button onclick="mostrar('resena')">Reseña</button>
         <button onclick="mostrar('aprendido')">Lo aprendido</button>
+        <button onclick="mostrarCartas()">Cartas</button>
     </nav>
 
     <main class="contenedor">
@@ -792,6 +837,16 @@
 
     </main>
 
+    <!-- CARTAS: se carga desde el archivo cartas.html -->
+    <section id="visor-cartas" aria-label="Sección de cartas">
+        <iframe
+            id="marco-cartas"
+            src="cartas.html"
+            title="Cartas"
+            loading="lazy">
+        </iframe>
+    </section>
+
     <footer>
         <p>Colegio Provincia de Bolívar</p>
         <p>Página elaborada para exposición académica</p>
@@ -800,6 +855,8 @@
     <script>
 
         function mostrar(seccion) {
+
+            document.body.classList.remove("vista-cartas");
 
             const secciones = [
                 "inicio",
@@ -824,6 +881,14 @@
 
         }
 
+        function mostrarCartas() {
+            document.body.classList.add("vista-cartas");
+            window.scrollTo({
+                top: 0,
+                behavior: "smooth"
+            });
+        }
+
         function mostrarImagenes() {
 
             const galeria = document.getElementById("galeria");
@@ -843,4 +908,3 @@
 
 </body>
 </html>
-
